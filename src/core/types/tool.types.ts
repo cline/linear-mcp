@@ -227,6 +227,11 @@ export const toolSchemas = {
               description: 'Issue estimate points (typically 1, 2, 3, 5, 8, etc.)',
               optional: true,
             },
+            projectId: {
+              type: 'string',
+              description: 'Project ID to assign issues to (use null to remove from project)',
+              optional: true,
+            },
           },
         },
       },

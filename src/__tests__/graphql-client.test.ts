@@ -823,6 +823,40 @@ describe('LinearGraphQLClient', () => {
         })
       );
     });
+
+    it('should update issue project assignment', async () => {
+      const mockResponse = {
+        data: {
+          issueUpdate: {
+            success: true,
+            issue: {
+              id: 'issue-1',
+              identifier: 'TEST-1',
+              title: 'Issue with Project',
+              url: 'https://linear.app/test/issue/TEST-1',
+              state: {
+                name: 'Backlog'
+              }
+            }
+          }
+        }
+      };
+
+      mockRawRequest.mockResolvedValueOnce(mockResponse);
+
+      const id = 'issue-1';
+      const updateInput: UpdateIssueInput = { projectId: 'project-123' };
+      const result: UpdateIssuesResponse = await graphqlClient.updateIssue(id, updateInput);
+
+      expect(result).toEqual(mockResponse.data);
+      expect(mockRawRequest).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({
+          id,
+          input: { projectId: 'project-123' }
+        })
+      );
+    });
   });
 
   describe("deleteIssue", () => {
