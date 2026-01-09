@@ -97,3 +97,59 @@ export interface SearchProjectsResponse {
 export interface GetProjectResponse {
   project: Project;
 }
+
+/**
+ * Health status for project updates
+ * @see https://developers.linear.app/docs/graphql/api-reference/enums/project-update-health-type
+ */
+export type ProjectUpdateHealthType = 'onTrack' | 'atRisk' | 'offTrack';
+
+/**
+ * Input for creating a project update
+ * @example
+ * ```typescript
+ * const input: ProjectUpdateCreateInput = {
+ *   projectId: "project-id-1",
+ *   body: "We're on track for Q1 delivery",
+ *   health: "onTrack"
+ * };
+ * ```
+ */
+export interface ProjectUpdateCreateInput {
+  /** The project to associate the update with (required) */
+  projectId: string;
+  /** The content of the project update in markdown format */
+  body?: string;
+  /** The health status of the project */
+  health?: ProjectUpdateHealthType;
+}
+
+/**
+ * Project update entity
+ */
+export interface ProjectUpdate {
+  id: string;
+  body?: string | null;
+  health: ProjectUpdateHealthType;
+  project: {
+    id: string;
+    name: string;
+  };
+  user: {
+    id: string;
+    name: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Response from creating a project update
+ */
+export interface ProjectUpdateCreateResponse {
+  projectUpdateCreate: {
+    success: boolean;
+    projectUpdate: ProjectUpdate;
+    lastSyncId: number;
+  };
+}

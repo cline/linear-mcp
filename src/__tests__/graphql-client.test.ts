@@ -1275,4 +1275,185 @@ describe('LinearGraphQLClient', () => {
       });
     });
   });
+
+  describe('Project Update Operations', () => {
+    describe('createProjectUpdate', () => {
+      it('should successfully create a project update', async () => {
+        const mockResponse = {
+          data: {
+            projectUpdateCreate: {
+              success: true,
+              projectUpdate: {
+                id: 'update-1',
+                body: 'Project is on track for Q1 delivery',
+                health: 'onTrack',
+                project: {
+                  id: 'project-1',
+                  name: 'Test Project',
+                },
+                user: {
+                  id: 'user-1',
+                  name: 'Test User',
+                },
+                createdAt: '2024-01-15T10:00:00Z',
+                updatedAt: '2024-01-15T10:00:00Z',
+              },
+              lastSyncId: 125,
+            },
+          },
+        };
+
+        mockRawRequest.mockResolvedValueOnce(mockResponse);
+
+        const input = {
+          projectId: 'project-1',
+          body: 'Project is on track for Q1 delivery',
+          health: 'onTrack' as const,
+        };
+
+        const result = await graphqlClient.createProjectUpdate(input);
+
+        expect(result).toEqual(mockResponse.data);
+        expect(mockRawRequest).toHaveBeenCalledWith(
+          expect.any(String),
+          expect.objectContaining({
+            input: input
+          })
+        );
+      });
+
+      it('should create a project update with minimal input (only projectId)', async () => {
+        const mockResponse = {
+          data: {
+            projectUpdateCreate: {
+              success: true,
+              projectUpdate: {
+                id: 'update-2',
+                body: null,
+                health: 'onTrack',
+                project: {
+                  id: 'project-1',
+                  name: 'Test Project',
+                },
+                user: {
+                  id: 'user-1',
+                  name: 'Test User',
+                },
+                createdAt: '2024-01-15T10:00:00Z',
+                updatedAt: '2024-01-15T10:00:00Z',
+              },
+              lastSyncId: 126,
+            },
+          },
+        };
+
+        mockRawRequest.mockResolvedValueOnce(mockResponse);
+
+        const input = {
+          projectId: 'project-1',
+        };
+
+        const result = await graphqlClient.createProjectUpdate(input);
+
+        expect(result).toEqual(mockResponse.data);
+        expect(mockRawRequest).toHaveBeenCalledWith(
+          expect.any(String),
+          expect.objectContaining({
+            input: input
+          })
+        );
+      });
+
+      it('should handle creation errors', async () => {
+        mockRawRequest.mockRejectedValueOnce(new Error('Project update creation failed'));
+
+        const input = {
+          projectId: 'project-1',
+          body: 'Test update',
+        };
+
+        await expect(
+          graphqlClient.createProjectUpdate(input)
+        ).rejects.toThrow('GraphQL operation failed: Project update creation failed');
+      });
+
+      it('should create a project update with atRisk health status', async () => {
+        const mockResponse = {
+          data: {
+            projectUpdateCreate: {
+              success: true,
+              projectUpdate: {
+                id: 'update-3',
+                body: 'We are facing some blockers',
+                health: 'atRisk',
+                project: {
+                  id: 'project-1',
+                  name: 'Test Project',
+                },
+                user: {
+                  id: 'user-1',
+                  name: 'Test User',
+                },
+                createdAt: '2024-01-15T10:00:00Z',
+                updatedAt: '2024-01-15T10:00:00Z',
+              },
+              lastSyncId: 127,
+            },
+          },
+        };
+
+        mockRawRequest.mockResolvedValueOnce(mockResponse);
+
+        const input = {
+          projectId: 'project-1',
+          body: 'We are facing some blockers',
+          health: 'atRisk' as const,
+        };
+
+        const result = await graphqlClient.createProjectUpdate(input);
+
+        expect(result).toEqual(mockResponse.data);
+        expect(result.projectUpdateCreate.projectUpdate.health).toBe('atRisk');
+      });
+
+      it('should create a project update with offTrack health status', async () => {
+        const mockResponse = {
+          data: {
+            projectUpdateCreate: {
+              success: true,
+              projectUpdate: {
+                id: 'update-4',
+                body: 'Project is significantly delayed',
+                health: 'offTrack',
+                project: {
+                  id: 'project-1',
+                  name: 'Test Project',
+                },
+                user: {
+                  id: 'user-1',
+                  name: 'Test User',
+                },
+                createdAt: '2024-01-15T10:00:00Z',
+                updatedAt: '2024-01-15T10:00:00Z',
+              },
+              lastSyncId: 128,
+            },
+          },
+        };
+
+        mockRawRequest.mockResolvedValueOnce(mockResponse);
+
+        const input = {
+          projectId: 'project-1',
+          body: 'Project is significantly delayed',
+          health: 'offTrack' as const,
+        };
+
+        const result = await graphqlClient.createProjectUpdate(input);
+
+        expect(result).toEqual(mockResponse.data);
+        expect(result.projectUpdateCreate.projectUpdate.health).toBe('offTrack');
+      });
+    });
+  });
 });

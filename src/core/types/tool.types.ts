@@ -716,4 +716,30 @@ export const toolSchemas = {
       required: ['projectId', 'milestones'],
     },
   },
+
+  linear_create_project_update: {
+    name: 'linear_create_project_update',
+    description: 'Create a project update (status report) to communicate project progress and health',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        projectId: {
+          type: 'string',
+          description: 'The ID of the project to create the update for',
+        },
+        body: {
+          type: 'string',
+          description: 'The content of the project update in markdown format',
+          optional: true,
+        },
+        health: {
+          type: 'string',
+          enum: ['onTrack', 'atRisk', 'offTrack'],
+          description: 'The health status of the project: onTrack (green), atRisk (yellow), or offTrack (red)',
+          optional: true,
+        },
+      },
+      required: ['projectId'],
+    },
+  },
 };

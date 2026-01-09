@@ -231,3 +231,27 @@ export const DELETE_PROJECT_MILESTONE_MUTATION = gql`
     }
   }
 `;
+
+export const CREATE_PROJECT_UPDATE_MUTATION = gql`
+  mutation CreateProjectUpdate($input: ProjectUpdateCreateInput!) {
+    projectUpdateCreate(input: $input) {
+      success
+      projectUpdate {
+        id
+        body
+        health
+        project {
+          id
+          name
+        }
+        user {
+          id
+          name
+        }
+        createdAt
+        updatedAt
+      }
+      lastSyncId
+    }
+  }
+`;

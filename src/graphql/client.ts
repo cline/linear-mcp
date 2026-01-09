@@ -17,7 +17,9 @@ import {
   ProjectInput,
   ProjectResponse,
   SearchProjectsResponse,
-  GetProjectResponse
+  GetProjectResponse,
+  ProjectUpdateCreateInput,
+  ProjectUpdateCreateResponse
 } from '../features/projects/types/project.types.js';
 import {
   TeamResponse,
@@ -258,5 +260,11 @@ export class LinearGraphQLClient {
       after: options.after,
       orderBy: options.orderBy || 'updatedAt'
     });
+  }
+
+  // Create a project update
+  async createProjectUpdate(input: ProjectUpdateCreateInput): Promise<ProjectUpdateCreateResponse> {
+    const { CREATE_PROJECT_UPDATE_MUTATION } = await import('./mutations.js');
+    return this.execute<ProjectUpdateCreateResponse>(CREATE_PROJECT_UPDATE_MUTATION, { input });
   }
 }
